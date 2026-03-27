@@ -105,7 +105,12 @@ function updateClock() {
     `translateX(-50%) rotate(${hourDeg}deg)`;
 }
 
-setInterval(updateClock,16);
+function animateClock() {
+  updateClock();
+  requestAnimationFrame(animateClock);
+}
+
+animateClock();
 updateClock();
 
 </script>
