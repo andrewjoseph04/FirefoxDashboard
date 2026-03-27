@@ -1,0 +1,26 @@
+{
+  "manifest_version": 2,
+  "name": "Kindle Reading Widget",
+  "version": "1.0",
+
+  "permissions": [
+    "tabs",
+    "storage",
+    "https://www.amazon.com/*"
+  ],
+
+  "background": {
+    "scripts": ["background.js"]
+  },
+
+  "content_scripts": [
+    {
+      "matches": ["https://www.amazon.com/kindle/reading/insights*"],
+      "js": ["kindle.js"]
+    },
+    {
+      "matches": ["file:///*"],
+      "js": ["dashboard.js"]
+    }
+  ]
+}

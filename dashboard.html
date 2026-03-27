@@ -1,0 +1,114 @@
+<!doctype html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <title>Andrew's Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<h1>Andrew's Home Page</h1>
+
+<div id="clock"></div>
+
+<div id="reading-widget">
+  <h2>Kindle Reading</h2>
+  <p id="reading-streak">🔥 6 day streak!</p>
+</div>
+
+<div class="grid">
+
+<a class="site" href="https://www.typingclub.com/">
+<img src="https://www.google.com/s2/favicons?sz=128&domain=typingclub.com">
+<p>Typing</p>
+</a>
+
+<a class="site" href="https://quantexa.com">
+<img src="https://www.google.com/s2/favicons?sz=128&domain=quantexa.com">
+<p>Quantexa</p>
+</a>
+
+<a class="site" href="https://www.amazon.com/kindle/reading/insights">
+<img src="https://www.google.com/s2/favicons?sz=128&domain=amazon.com">
+<p>Reading Stats</p>
+</a>
+
+<a class="site" href="https://github.com">
+<img src="https://www.google.com/s2/favicons?sz=128&domain=github.com">
+<p>GitHub</p>
+</a>
+
+</div>
+
+
+<script>
+
+/* create dial markers */
+
+const clock = document.getElementById("clock");
+
+for (let i = 0; i < 60; i++) {
+
+  const marker = document.createElement("div");
+  marker.classList.add("marker");
+
+  if (i % 5 !== 0) marker.classList.add("small");
+
+  marker.style.transform = `translateX(-50%) rotate(${i*6}deg)`;
+
+  clock.appendChild(marker);
+}
+
+/* hands */
+
+const hourHand = document.createElement("div");
+hourHand.className = "hand hour";
+
+const minuteHand = document.createElement("div");
+minuteHand.className = "hand minute";
+
+const secondHand = document.createElement("div");
+secondHand.className = "hand second";
+
+const centerDot = document.createElement("div");
+centerDot.className = "center-dot";
+
+clock.appendChild(hourHand);
+clock.appendChild(minuteHand);
+clock.appendChild(secondHand);
+clock.appendChild(centerDot);
+
+
+/* smooth clock */
+
+function updateClock() {
+
+  const now = new Date();
+
+  const seconds = now.getSeconds() + now.getMilliseconds()/1000;
+  const minutes = now.getMinutes() + seconds/60;
+  const hours = (now.getHours()%12) + minutes/60;
+
+  const secondDeg = seconds*6;
+  const minuteDeg = minutes*6;
+  const hourDeg = hours*30;
+
+  secondHand.style.transform =
+    `translateX(-50%) rotate(${secondDeg}deg)`;
+
+  minuteHand.style.transform =
+    `translateX(-50%) rotate(${minuteDeg}deg)`;
+
+  hourHand.style.transform =
+    `translateX(-50%) rotate(${hourDeg}deg)`;
+}
+
+setInterval(updateClock,16);
+updateClock();
+
+</script>
+
+</body>
+</html>
